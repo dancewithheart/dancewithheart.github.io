@@ -40,7 +40,7 @@ jobs:
         run: cabal update
 
       - name: Build
-        run: cabal build all
+        run: cabal build all --enable-tests
 
       - name: Test
-        run: cabal test all
+        run: cabal test all --enable-tests
