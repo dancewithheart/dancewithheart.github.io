@@ -3,7 +3,7 @@
 Apart from standard:
 ```sh
 cabal update
-cabal build
+cabal build all --only-download
 cabal test
 ```
 
