@@ -63,7 +63,7 @@ jobs:
 
       - name: Build target project
         working-directory: project
-        run: cabal build all
+        run: cabal build all --enable-tests
 
       - name: Build cabal-plan-submit
         working-directory: cabal-plan-submit
