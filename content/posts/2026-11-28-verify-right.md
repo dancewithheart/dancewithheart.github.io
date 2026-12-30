@@ -10,6 +10,7 @@ date: 2026-11-28
 ## 	Cybersecurity problems amplified by AI
 
 Cybersecurity issues escalate very fast, happen worldwide and their costs are increasing:
+
 * report stating [cyberattacks increased by 100% in 2026](https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261221~7ac61f793e.en.html)
 * [Group-IB report](https://www.group-ib.com/landing/heist-on-autopilot/) - AI-driven attacks affected 54 financial organizations, compared with 1 in first half of 2026
 * 9 billion USD stolen in cryptocurrencies in 2026 [DefiLlama](https://defillama.com/hacks?groupBy=yearly)
@@ -20,6 +21,7 @@ Cybersecurity issues escalate very fast, happen worldwide and their costs are in
 * [TechChrch Dec 2026](https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/) over 50 payments first targeted by AI-assisted attacks in China
 
 Vulnerability databases are overwhelmed:
+
 * [NIST NVD dashboard](https://nvd.nist.gov/general/nvd-dashboard) shows they received 130k CVEs and analyzed 52k
 * [NIST stopped enriching every CVE](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth) as it cannot keep up with submissions
 * [GitHub reports](https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/) 8.4x more security reports in 8 months of 2026 compared to 2025
@@ -27,11 +29,11 @@ Vulnerability databases are overwhelmed:
 In the past, security professionals had to be up to date and check news daily - now, even checking the news hourly is not enough, and [following cybersecurity news](https://www.reddit.com/r/cybersecurity/) is a full-time job.
 
 Formal verification can be a big help in improving software security:
+
 - it allows you to choose good models for programming languages, concurrency that offers strong guarantees.
 - it can prove that certain restriction allow desired properties of software or find counterexamples for unjustified assumptions
 
-This is already recognized by industry:
-* [Tokenized Finance - IMF report states](https://www.elibrary.imf.org/view/journals/068/2026/001/article-A001-en.xml?cid=574921-com-dsp-crossref):
+This is already recognized by industry: [Tokenized Finance - IMF report states](https://www.elibrary.imf.org/view/journals/068/2026/001/article-A001-en.xml?cid=574921-com-dsp-crossref):
 > Formal verification and independent audits should be mandatory for systemically important contracts. 
 
 ## AI slop in software and proofs
