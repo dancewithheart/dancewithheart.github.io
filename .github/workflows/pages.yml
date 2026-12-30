@@ -45,7 +45,7 @@ jobs:
         run: cabal build all --enable-tests
 
       - name: Test
-        run: cabal test all
+        run: cabal test all --enable-tests
 
       - name: Build site
         run: cabal run blog build
