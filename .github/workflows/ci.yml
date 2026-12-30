@@ -1,11 +1,13 @@
 name: CI
 
 on:
-  push:
-    branches: ["main"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-test:
@@ -32,9 +34,9 @@ jobs:
             ~/.cabal/packages
             ~/.cabal/store
             dist-newstyle
-          key: ${{ runner.os }}-ghc-9.10.3-cabal-${{ hashFiles('cabal.project', '**/*.cabal') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-ghc-9.10.3-cabal-3.12.1.0-${{ hashFiles('cabal.project*', '**/*.cabal') }}
           restore-keys: |
-            ${{ runner.os }}-ghc-9.10.3-cabal-
+            ${{ runner.os }}-${{ runner.arch }}-ghc-9.10.3-cabal-3.12.1.0-
 
       - name: Update package index
         run: cabal update

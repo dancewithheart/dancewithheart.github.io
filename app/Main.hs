@@ -37,8 +37,13 @@ import Hakyll (
   , toFilePath
   )
 import Text.Pandoc.Highlighting (pygments)
+import Text.Pandoc.Extensions
+  ( Extension (Ext_autolink_bare_uris)
+  , enableExtension
+  )
 import Text.Pandoc.Options
   ( HighlightMethod (Skylighting)
+  , ReaderOptions (..)
   , WriterOptions (..)
   )
 import System.FilePath ()
@@ -56,6 +61,11 @@ blogPandocCompiler :: Compiler (Item String)
 blogPandocCompiler =
   pandocCompilerWith
     defaultHakyllReaderOptions
+      { readerExtensions =
+          enableExtension
+            Ext_autolink_bare_uris
+            (readerExtensions defaultHakyllReaderOptions)
+      }
     defaultHakyllWriterOptions
       { writerHighlightMethod = Skylighting pygments
       }

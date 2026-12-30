@@ -3,6 +3,11 @@ name: Dependency submission and security vulnerabilities
 on:
   push:
     branches: [main]
+    paths:
+      - '**/*.cabal'
+      - '**/*.hs'
+      - 'cabal.project*'
+      - '.github/workflows/security.yml'
   workflow_dispatch:
 
 concurrency:
@@ -61,9 +66,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-ghc-9.10.3-cabal-3.12.1.0-
 
-      - name: Build target project
+      - name: Resolve target project dependencies
         working-directory: project
-        run: cabal build all --enable-tests
+        run: cabal build all --enable-tests --dry-run
 
       - name: Build cabal-plan-submit
         working-directory: cabal-plan-submit
