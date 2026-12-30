@@ -34,6 +34,7 @@ Formal verification can be a big help in improving software security:
 - it can prove that certain restriction allow desired properties of software or find counterexamples for unjustified assumptions
 
 This is already recognized by industry: [Tokenized Finance - IMF report states](https://www.elibrary.imf.org/view/journals/068/2026/001/article-A001-en.xml?cid=574921-com-dsp-crossref):
+
 > Formal verification and independent audits should be mandatory for systemically important contracts. 
 
 ## AI slop in software and proofs
@@ -49,6 +50,7 @@ Henry Cohn on [Terence Tao's blog](https://terrytao.wordpress.com/2026/09/15/the
 Martin Vechev, professor of computer science at ETH Zurich, [WIRED article](https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/)
 
 > An AI-generated proof does not have an author who can explain the main ideas
+
 Emily Rhiel, [Science, AI has solved many math problems, but it has not solved math](https://www.science.org/doi/10.1126/science.ael8339)
 
 25 Fields Medalists signed [A Severe Misalignment of AI in Mathematics](https://mathandai.org/).
@@ -61,7 +63,7 @@ Some mathematics is still build on broken foundations: set theory and classical 
 
 ### Drinker paradox
 
-This is valid Lean proof that say: There is a person, that if it drinks, everybody drinks:
+This is valid Lean proof that say: In every non-empty pub, there is a person, such that if they drink, everybody drinks:
 
 ```lean
 theorem drinker {α : Type} (a : α) (P : α → Prop) :
@@ -78,9 +80,25 @@ theorem drinker {α : Type} (a : α) (P : α → Prop) :
     exact hn ⟨x, fun px => False.elim (hx px)⟩
 ```
 
-My experience as non-drinker give me a lot of counter-examples :)
+In Agda, you would have to explicitly write what you assume:
+```
+module HaltingOracle where
 
-Constructively, in Agda, I can prove the drinker statement given explicit evidence that either everybody drinks or there is a person who does not drink:
+open import Data.Nat using (ℕ)
+open import Data.Bool using (Bool; true; false)
+open import Relation.Nullary using (Dec; yes; no)
+
+postulate
+  excludedMiddle : (P : Set) → Dec P
+
+haltingOracle : (ℕ → Set) → ℕ → Bool
+haltingOracle Halts p with excludedMiddle (Halts p)
+... | yes _ = true
+... | no  _ = false
+```
+and with: `{-# OPTIONS --safe #-}` this will not compile.
+
+I can actually prove something more real - If everybody drinks, I pick the given guest. If I know someone who doesn't drink, I pick that person instead.:
 
 ```agda
 {-# OPTIONS --safe --without-K #-}
@@ -93,14 +111,13 @@ open import Data.Empty using (⊥-elim)
 open import Relation.Nullary using (¬_)
 
 drinker :
-  {A : Set} (a : A) (P : A → Set) →
-  ((∀ y → P y) ⊎ Σ A (λ x → ¬ P x)) →
-  Σ A (λ x → P x → ∀ y → P y)
-drinker a P (inj₁ all) = a , λ _ → all
-drinker a P (inj₂ (x , nx)) = x , λ px → ⊥-elim (nx px)
+  {Person : Set} (guest : Person) (Drinks : Person → Set) →
+  ((∀ y → Drinks y) ⊎ Σ Person (λ x → ¬ Drinks x)) →
+  Σ Person (λ x → Drinks x → ∀ y → Drinks y)
+drinker guest Drinks (inj₁ everyoneDrinks) = guest , λ _ → everyoneDrinks
+drinker guest Drinks (inj₂ (sober , doesNotDrink)) = sober , λ drinks → ⊥-elim (doesNotDrink drinks)
 ```
-
-You could obtain that evidence computationally for a finite pub with decidable drinking status.
+and this is constructive!
 
 ### Halting problem
 
@@ -113,7 +130,7 @@ noncomputable def haltingOracle
   exact if Halts p then true else false
 ```
 
-unfortunately, since it is classical you cannot use it for computation - using programming terminology - it is useless bull... feathers :)
+unfortunately, you cannot use it to compute. **Some rules accepted by classical logic and set theory allow proving grand yet empty claims** ... or speaking more plainly as programmer to programmer useless bull... feathers.
 
 However, according to classical mathematics (and AI - trained with this mathematics): it is not logical inconsistency it is very nice Lean proof!
 
@@ -183,7 +200,7 @@ Commonly used operation in set theory (and in Lean proofs) - set union is not th
 | [Either a b](https://hackage.haskell.org/package/base/docs/Data-Either.html) | [Either[A, B]](https://www.scala-lang.org/api/3.x/scala/util/Either.html) | [A ⊎ B](https://github.com/agda/agda-stdlib/blob/master/src/Data/Sum/Base.agda) | Disjunction (∨) |
 | `(a, b)` | `(A, B)` | [A × B](https://github.com/agda/agda-stdlib/blob/master/src/Data/Product/Base.agda) | Conjunction (∧) |
 | `a -> b` | `A => B` | `A → B` | Implication (⇒) |
-| `a -> Void` | A => Nothing` | `¬ A` | Negation (¬) |
+| `a -> Void` | `A => Nothing` | `¬ A` | Negation (¬) |
 | — | — | `Σ A B` | Existential quantification (∃) |
 | — | — | `(x : A) → B x` | Universal quantification (∀) |
 | [a :~: b](https://hackage.haskell.org/package/base/docs/Data-Type-Equality.html) | [A =:= B](https://www.scala-lang.org/api/3.x/scala/$eq$colon$eq.html) | `x ≡ y` | Equality (=) |
@@ -221,6 +238,7 @@ So **typed functional programming languages have nice properties by design that 
 ## Constructive proofs, extractable to FP (the right way)
 
 I value proofs that type-check, but I value **computational proofs** (**constructive**, can be **converted into functional programs**) more. Proofs extracted into programs you can:
+
 - **understand** what they do in simpler settings; **experiment** with them
 - **discover theorems** candidates to prove, using **property-based testing**
 - use for **build software** (reduced formal verification effort)
@@ -230,6 +248,7 @@ I value proofs that type-check, but I value **computational proofs** (**construc
 I value the automation and de-duplication that proof assistants offer through tactics, but I value **proofs written as functional programs** that **[communicate ideas](https://www.youtube.com/watch?v=Q6A848_3TwA)** more.
 
 I value the well established foundations, but I value type theoretical approach more:
+
 - **no axioms** can get you very far - **more general** mathematics as it uses fewer assumptions
 - avoiding paradoxes from set theory, classical logic
 - can be **constructed**
@@ -238,6 +257,7 @@ I value the well established foundations, but I value type theoretical approach 
 ## The right tools for software and proof assistants
 
 Proof assistants are software, so they should use the best practices available. I particularly value:
+
 - Languages with strong type systems and well-studied mathematical foundations, such as Haskell, [Scala](https://arxiv.org/abs/1904.07298), [Agda](https://www.cse.chalmers.se/~ulfn/papers/thesis.pdf) and [Plutus](https://homepages.inf.ed.ac.uk/wadler/topics/iohk.html#system-f-in-agda).
 - Languages that minimize undefined behavior, memory safety issues and other sources of errors.
 - Formal verification of the tools themselves, including certified compilers and formally verified type theory.
@@ -251,6 +271,7 @@ Mathematics should be written with readers in mind.
 We should aim for elegant mathematics rather than large chunks of code that type-check.
 
 Mathematical constructions should be:
+
 - reusable
 - composable
 - general
@@ -259,6 +280,7 @@ Mathematical constructions should be:
 Every significant result should have an explanation or tutorial with examples. Constructive proofs allow us to extract and execute these examples.
 
 Proofs and explanations should distinguish between material intended for:
+
 - **Humans:** Reviewed by humans, concise and easy to understand.
 - **AI:** Potentially longer, more detailed and easy to search.
 
@@ -290,11 +312,12 @@ Free and open-source software and open learning communities provide good models 
 ## Respect and kindness
 
 Mathematics writing should have proper **references**:
+
 - acknowledge previous work and attribute the original results
 - reference other formalizations
 - mention alternative approaches
 
-Having more access to 
+Instead of dumping AI generated publication / repository with formalization ask around who is working on this - maybe AI was trained or 
 
 # Mathematics as Software isomorphism
 
