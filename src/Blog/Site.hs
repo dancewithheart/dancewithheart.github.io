@@ -8,7 +8,6 @@ module Blog.Site
 pageSources :: [FilePath]
 pageSources =
   [ "content/index.md"
-  , "content/about.md"
   ]
 
 archiveTitle :: String
