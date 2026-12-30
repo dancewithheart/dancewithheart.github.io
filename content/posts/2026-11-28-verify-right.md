@@ -11,7 +11,6 @@ date: 2026-11-28
 
 Cybersecurity issues escalate very fast, happen worldwide and their costs are increasing:
 
-* report stating [cyberattacks increased by 100% in 2026](https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261221~7ac61f793e.en.html)
 * [Group-IB report](https://www.group-ib.com/landing/heist-on-autopilot/) - AI-driven attacks affected 54 financial organizations, compared with 1 in first half of 2026
 * 9 billion USD stolen in cryptocurrencies in 2026 [DefiLlama](https://defillama.com/hacks?groupBy=yearly)
 * [ECB report](https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261221~7ac61f793e.ro.html) banking cyberattacks doubled
