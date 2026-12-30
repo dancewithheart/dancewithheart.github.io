@@ -3,6 +3,11 @@ name: Dependency submission and security vulnerabilities
 on:
   push:
     branches: [main]
+    paths:
+      - '**/*.cabal'
+      - '**/*.hs'
+      - 'cabal.project*'
+      - '.github/workflows/security.yml'
   workflow_dispatch:
 
 concurrency:
