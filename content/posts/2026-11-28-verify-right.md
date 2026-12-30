@@ -235,7 +235,7 @@ I value the well established foundations, but I value type theoretical approach 
 
 ## The right tools for software and proof assistants
 
-Proof assistants are software, so they should use the best practices available. I particullary value:
+Proof assistants are software, so they should use the best practices available. I particularly value:
 - Languages with strong type systems and well-studied mathematical foundations, such as Haskell, [Scala](https://arxiv.org/abs/1904.07298), [Agda](https://www.cse.chalmers.se/~ulfn/papers/thesis.pdf) and [Plutus](https://homepages.inf.ed.ac.uk/wadler/topics/iohk.html#system-f-in-agda).
 - Languages that minimize undefined behavior, memory safety issues and other sources of errors.
 - Formal verification of the tools themselves, including certified compilers and formally verified type theory.
@@ -342,14 +342,13 @@ We should avoid repeating these mistakes in formal mathematics.
 
 # Lightning a candle - collaborative formal verification against AI-supported attacks
 
-A way forward form AI-slop in mathematics could be porting Lean code into constructive mathematics in Agda and use FP techniques for refactoring to uncover elegant mathematic. Mined Agda code could be used by mathematicians to detect problems in their work, perhaps connect results to accelerate their work. This would give us opportunity to influence how code is organized by experts in given field.
+A way forward form AI-slop in mathematics could be porting Lean code into constructive mathematics in Agda and use FP techniques for refactoring to uncover elegant mathematics. Mined Agda code could be used by mathematicians to detect problems in their work, perhaps connect results to accelerate their work. This would give us opportunity to influence how code is organized by experts in given field.
 
 Growing constructive, refactored mathematics can be used to develop formally verified software components, especially for cryptography and internet facing applications: web applications, network protocols.
 
-When new progress in formal verification will happen, new constructive proofs will be obtained and formal veriication can uncover faster / more optimized aloritms or better understanding of correctness / security guarantees.
+When new progress in formal verification will happen, new constructive proofs will be obtained and formal verification can uncover faster / more optimized algorithms or better understanding of correctness / security guarantees.
 
 Similarly, developments in software security like [OWASP Top 10](https://owasp.org/projects/top-ten) recommendations, could be reviewed and turned into better properties encoded in formal verification to protect against new attacks.
-
 
 Perhaps a way forward is to try our best to focus on useful, meaningful constructive mathematics
 especially supporting defensive cryptography and software security. Since there is a lot of mathematics formalized in Lean, those could be ported into Agda focusing on constructive way and improve formal verification techniques for software!
@@ -358,13 +357,13 @@ We could If we would have software components develop based on such formal verif
 
 If that was done collectively, by many people working on proofs in Agda and improving formal verification could contribute and contributed into single place.
 
-If we could make it work as pipeline so mathematical improvements would be propagated or pulled by existin web frameworks, web servers, network facing applications and updated as development got created.
+If we could make it work as pipeline so mathematical improvements would be propagated or pulled by existing web frameworks, web servers, network facing applications and updated as development got created.
 
-We would flip the tide as we would have collective effort workin on defensive side, hence enyone (human or AI-agent) who can develop improvement would increase security / defensive side. Attackers would be in minority.
+We would flip the tide as we would have collective effort working on defensive side, hence anyone (human or AI-agent) who can develop improvement would increase security / defensive side. Attackers would be in minority.
 
-My humble attempt to make this happen in here: https://github.com/verify-right. I am portin arithmetic tensor geometry framework and it's use to formally verified Riemman Hypothesis the constructive way.
+My humble attempt to make this happen in here: https://github.com/verify-right. I am porting arithmetic tensor geometry framework, and attempt to port parts of Riemann Hypothesis proof - the constructive parts.
 
 Mathematics there is contributed back to formally verified cryptography and web apps templates.
-I got some cutomizations of Agda to make it happen, they are gradually beying contributed back: https://github.com/agda/agda/pull/8995. Similarly tooling that was used to atomate development of Agda proofs like: [wasabi315/aegle](https://github.com/wasabi315/aegle/pulls?q=is%3Apr+author%3Adancewithheart).
+I got some customizations of Agda to make it happen, they are gradually being contributed back: https://github.com/agda/agda/pull/8995. Similarly tooling that was used to atomate development of Agda proofs like: [wasabi315/aegle](https://github.com/wasabi315/aegle/pulls?q=is%3Apr+author%3Adancewithheart).
 
 Results are also ported back to Lean libraries: https://github.com/z-tech/z-lean/pull/34, https://github.com/VerifiedQC/Lean-QEC/pull/40.
