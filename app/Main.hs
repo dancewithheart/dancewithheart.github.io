@@ -94,7 +94,7 @@ rulesPosts =
 
 rulesPages :: Rules ()
 rulesPages =
-  match (fromList ["content/index.md", "content/about.md"]) $ do
+  match (fromList ["content/index.md"]) $ do
     route $ gsubRoute "content/" (const "") `composeRoutes` setExtension "html"
     compile $
       blogPandocCompiler
