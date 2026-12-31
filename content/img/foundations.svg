@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title">
+<title id="title">Software and mathematics as overlapping foundations of AI, cybersecurity and software development</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="900" height="380" rx="12" fill="#fff"/>
+
+<g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"><rect x="40" y="30" width="220" height="61" rx="14"/><rect x="340" y="30" width="220" height="61" rx="14"/><rect x="640" y="30" width="220" height="61" rx="14"/></g>
+<ellipse cx="310" cy="275" rx="265" ry="87" fill="#93c5fd" fill-opacity=".55" stroke="#2563eb" stroke-width="2"/>
+<ellipse cx="590" cy="275" rx="265" ry="87" fill="#86efac" fill-opacity=".48" stroke="#15803d" stroke-width="2"/>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M150 91 L250 210"/><path d="M150 91 Q300 120 510 205"/><path d="M450 91 L350 201"/><path d="M450 91 L550 201"/><path d="M750 91 L650 210"/><path d="M750 91 Q650 130 390 204"/>
+</g>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#172033" font-weight="600" font-size="21"><text x="150" y="68">AI</text><text x="450" y="68">Cybersecurity</text><text x="750" y="68">Software development</text><text x="230" y="281" font-size="27">Software</text><text x="670" y="281" font-size="27">Mathematics</text></g>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#334155" font-size="15"><text x="450" y="269">Mechanized</text><text x="450" y="289">mathematics</text></g>
+</svg>

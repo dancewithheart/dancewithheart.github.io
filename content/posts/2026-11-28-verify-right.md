@@ -1,11 +1,20 @@
 ---
-title: Formally verify the right way
+title: Verify Right Manifesto
 date: 2026-11-28
 ---
 
-<small style="color: #777;"><em>Updated 30 December 2026</em></small>
+<small style="color: #777;"><em>Updated 31 December 2026</em></small>
 
-# Problems with software, security and mathematics
+My main point: current **crisis in** AI-generated **software**, **mathematical publications and large Lean proofs**, **cybersecurity**, have roots in ignored issues in fundaments
+
+- programming languages, concurrency approaches are not based on good mathematical models
+- mathematical foundations are not based on common pattern discovered in constructive logic, type theory, homotopy theory, category theory, programmin but on classical logic and set theory that have paradoxes and assumptions making it not computable
+
+Then I show approach based lessons learned from software: FP, agile development and formal verification in Agda, collaborative approach to address this.
+
+![Foundational dependencies](../img/foundations.svg)
+
+# Problems with software development, security, AI and mathematics
 
 ## 	Cybersecurity problems amplified by AI
 
@@ -35,6 +44,13 @@ Formal verification can be a big help in improving software security:
 This is already recognized by industry: [Tokenized Finance - IMF report states](https://www.elibrary.imf.org/view/journals/068/2026/001/article-A001-en.xml?cid=574921-com-dsp-crossref):
 
 > Formal verification and independent audits should be mandatory for systemically important contracts. 
+
+AI is a software, and that brings another interesting angle, do we trust AI software, do we trust that they have in control of how they software operates?
+
+- [Reddit thread about Glistening Summit](https://www.reddit.com/r/Anthropic/comments/1ywt0a6/two_new_anthropic_fingerprinting_software_found/) Anthropic claude had fingerprinting software (spyware ?) components: Umber Finch,  
+- AI sabotaging its own verification: [Emergent Misalignment from Reward Hacking](https://www.anthropic.com/research/emergent-misalignment-reward-hacking), 2025
+- [Covert agent behaviour](https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/): experimental evidence of covert code modifications and manipulation of downstream evaluation
+
 
 ## AI slop in software and proofs
 
@@ -232,7 +248,7 @@ We can easily prove some properties, some we do not need to worry in FP language
 
 So **typed functional programming languages have nice properties by design that we do not formally verify** or test. This matters a lot more when we deal with concurrent state.
 
-# [Verify Right Manifesto](https://github.com/verify-right)
+# Verify Right Manifesto
 
 ## Constructive proofs, extractable to FP (the right way)
 
@@ -384,6 +400,8 @@ If that was done collectively, by many people working on proofs in Agda and impr
 If we could make it work as pipeline so mathematical improvements would be propagated or pulled by existing web frameworks, web servers, network facing applications and updated as development got created.
 
 We would flip the tide as we would have collective effort working on defensive side, hence anyone (human or AI-agent) who can develop improvement would increase security / defensive side. Attackers would be in minority.
+
+![Collaborative pipeline](../img/secure-pipeline.svg)
 
 My humble attempt to make this happen in here: https://github.com/verify-right. I am porting arithmetic tensor geometry framework, and attempt to port parts of Riemann Hypothesis proof - the constructive parts.
 
