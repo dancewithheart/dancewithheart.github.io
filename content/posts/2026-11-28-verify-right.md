@@ -8,13 +8,13 @@ date: 2026-11-28
 My main point: current **crisis in** AI-generated **software**, **mathematical publications and large Lean proofs**, **cybersecurity**, have roots in ignored issues in fundaments
 
 - programming languages, concurrency approaches are not based on good mathematical models
-- mathematical foundations are not based on common pattern discovered in constructive logic, type theory, homotopy theory, category theory, programmin but on classical logic and set theory that have paradoxes and assumptions making it not computable
+- mathematical foundations are not based on common pattern discovered in constructive logic, type theory, homotopy theory, category theory, programming but on classical logic and set theory that have paradoxes and assumptions making it not computable
 
-Then I show approach based lessons learned from software: FP, agile development and formal verification in Agda, collaborative approach to address this.
+Then I show collaborative approach, leveraging constructive mathematics, formally verify important software and refactoring and organizing profs in elegant mathematics, and separating content targeted for humans vs AI can address this.
 
 ![Foundational dependencies](../img/foundations.svg)
 
-# Problems with software development, security, AI and mathematics
+# Crisis in software development, cybersecurity, AI, mathematics
 
 ## 	Cybersecurity problems amplified by AI
 
@@ -45,12 +45,13 @@ This is already recognized by industry: [Tokenized Finance - IMF report states](
 
 > Formal verification and independent audits should be mandatory for systemically important contracts. 
 
+## 	AI software problems
+
 AI is a software, and that brings another interesting angle, do we trust AI software, do we trust that they have in control of how they software operates?
 
 - [Reddit thread about Glistening Summit](https://www.reddit.com/r/Anthropic/comments/1ywt0a6/two_new_anthropic_fingerprinting_software_found/) Anthropic claude had fingerprinting software (spyware ?) components: Umber Finch,  
 - AI sabotaging its own verification: [Emergent Misalignment from Reward Hacking](https://www.anthropic.com/research/emergent-misalignment-reward-hacking), 2025
 - [Covert agent behaviour](https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/): experimental evidence of covert code modifications and manipulation of downstream evaluation
-
 
 ## AI slop in software and proofs
 
@@ -403,9 +404,4 @@ We would flip the tide as we would have collective effort working on defensive s
 
 ![Collaborative pipeline](../img/secure-pipeline.svg)
 
-My humble attempt to make this happen in here: https://github.com/verify-right. I am porting arithmetic tensor geometry framework, and attempt to port parts of Riemann Hypothesis proof - the constructive parts.
-
-Mathematics there is contributed back to formally verified cryptography and web apps templates.
-I got some customizations of Agda to make it happen, they are gradually being contributed back: https://github.com/agda/agda/pull/8995. Similarly tooling that was used to atomate development of Agda proofs like: [wasabi315/aegle](https://github.com/wasabi315/aegle/pulls?q=is%3Apr+author%3Adancewithheart).
-
-Results are also ported back to Lean libraries: https://github.com/z-tech/z-lean/pull/34, https://github.com/VerifiedQC/Lean-QEC/pull/40.
+My humble attempt to make this happen in here: https://github.com/verify-right.
